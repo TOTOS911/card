@@ -74,8 +74,16 @@ h2{font-size:13px;font-weight:700;color:var(--soft);margin:30px 4px 12px;letter-
 .sheet .btns{display:flex;gap:10px;margin-top:16px}
 .sheet .btn{flex:1;font-size:15px;min-height:50px}
 .dl{background:var(--n2);color:#fff}.cl{background:#eef2f7;color:var(--n2)}
-.logoBox{width:min(320px,80%);margin:0 auto 22px;background:#fff;border-radius:24px;padding:16px 22px;box-shadow:0 0 0 6px rgba(242,182,50,.18),0 18px 50px rgba(0,0,0,.45);animation:pop .8s cubic-bezier(.2,1.4,.4,1) both}
-.logoBox img{width:100%;height:auto;display:block}
+.logoBox{position:relative;width:min(460px,92%);aspect-ratio:16/9;margin:0 auto 22px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 0 0 6px rgba(242,182,50,.18),0 18px 50px rgba(0,0,0,.45);animation:pop .8s cubic-bezier(.2,1.4,.4,1) both}
+.logoBox .sl{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
+.logoBox .sl.on{opacity:1}
+.logoBox .sl.lg{display:flex;align-items:center;justify-content:center;padding:6% 10%;background:#fff}
+.logoBox .sl.lg img{max-width:100%;max-height:100%;display:block}
+.logoBox .sl.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.logoBox .fallback{font-size:40px;font-weight:900;color:#256b4f}
+.dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;z-index:2}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.dots i.on{background:var(--gold)}
 .tag{margin:16px auto 0;max-width:60ch;font-size:clamp(13.5px,1.9vw,15.5px);line-height:1.75;color:rgba(255,255,255,.82);font-style:italic;padding:14px 18px;border-inline-start:3px solid var(--gold);background:rgba(255,255,255,.05);border-radius:4px 16px 16px 4px;text-align:start}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -128,6 +136,7 @@ const DATA = {
   company:   "ELAB - Egyptian Linear Alkyl Benzene",
   photo:     "",          // ارفع صورتك جنب الملف باسم photo.jpg واكتب هنا "photo.jpg"
   logo:      "logo.png",
+  gallery:   "slide1.jpg",      // صور تتعرض ورا اللوجو، افصل بينها بفاصلة
   tagline:   "In a World Driven by Change, True Leadership Inspires Action and Fuels Motivation. Our Commitment to Excellence and Sustainable Practices Empowers Us to Transform Challenges into Opportunities. We Embrace the Future with Passion and Purpose, Leading the Way Towards a Brighter, More Sustainable Energy Landscape.",
   mobile:    "+201055000133",
   whatsapp:  "201055000133",          // من غير + ولا مسافات
@@ -2464,8 +2473,25 @@ $('foot').textContent = D.company;
 
 
 const lg = $('logo'); lg.innerHTML = '';
-if (D.logo) { const im = new Image(); im.alt = 'ELAB'; im.src = D.logo; im.onerror = () => { lg.innerHTML = '<div class="fallback">ELAB</div>'; }; lg.appendChild(im); }
-else lg.innerHTML = '<div class="fallback">ELAB</div>';
+clearInterval(window.__slT);
+const pics = String(D.gallery || '').split(',').map(s => s.trim()).filter(Boolean);
+const slides = [];
+const s0 = document.createElement('div'); s0.className = 'sl lg on';
+if (D.logo) { const im = new Image(); im.alt = 'ELAB'; im.src = D.logo; im.onerror = () => { s0.innerHTML = '<div class="fallback">ELAB</div>'; }; s0.appendChild(im); }
+else s0.innerHTML = '<div class="fallback">ELAB</div>';
+lg.appendChild(s0); slides.push(s0);
+pics.forEach(p => { const s = document.createElement('div'); s.className = 'sl ph'; const im = new Image(); im.alt = ''; im.src = p; im.onerror = () => s.remove(); s.appendChild(im); lg.appendChild(s); slides.push(s); });
+if (slides.length > 1) {
+  const dots = document.createElement('div'); dots.className = 'dots';
+  dots.innerHTML = slides.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join(''); lg.appendChild(dots);
+  let cur = 0;
+  window.__slT = setInterval(() => {
+    const live = slides.filter(s => s.isConnected); if (live.length < 2) return;
+    cur = (cur + 1) % live.length;
+    live.forEach((s, i) => s.classList.toggle('on', i === cur));
+    [...dots.children].forEach((d, i) => d.classList.toggle('on', i === cur));
+  }, 4000);
+}
 $('tagline').textContent = D.tagline || '';
 $('tagline').style.display = D.tagline ? '' : 'none';
 
