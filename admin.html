@@ -203,7 +203,7 @@ const loadAuth = async () => {
 let AUTH = null;
 (async () => {
   AUTH = await loadAuth();
-  if (AUTH) { OWNER = AUTH.owner || OWNER; REPO = AUTH.repo || REPO; show('login'); $('pw').focus(); }
+  if (AUTH) { if (!m) { OWNER = AUTH.owner || OWNER; REPO = AUTH.repo || REPO; } show('login'); $('pw').focus(); }
   else { $('owner').value = OWNER; $('repo').value = REPO; show('setup'); }
 })();
 $('toSetup').addEventListener('click', () => { $('owner').value = OWNER; $('repo').value = REPO; show('setup'); });
