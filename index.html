@@ -194,6 +194,7 @@ const DATA = {
   mobile:    "+201055000133",
   whatsapp:  "201055000133",          // من غير + ولا مسافات
   officePhone: "+2033426010",
+  officeExt: "1217",
   fax:       "+2033426012",
   email:     "Tamer.Salah@elab-eg.com",
   website:   "https://www.elab-eg.com/",
@@ -2520,7 +2521,7 @@ const AR = {
   name: 'تامر صلاح',
   title: 'مدير عام مساعد نظم التشغيل الرئيسية – تكنولوجيا المعلومات',
   tagline: 'في عالمٍ يقوده التغيير، تبقى القيادة الحقيقية مصدرًا للإلهام ووقودًا للحماس. إنّ التزامنا بالتميّز والممارسات المستدامة يمكّننا من تحويل التحديات إلى فرص. نستقبل الغد بشغفٍ وهدف، ونمضي في الريادة نحو مستقبلٍ أكثر إشراقًا واستدامةً للطاقة.',
-  address: 'شارع البترول، طريق وادي القمر، المرغم، الإسكندرية، مصر',
+  address: 'شارع البترول، طريق وادي القمر، مرغم، الإسكندرية، مصر',
   company: 'إيلاب – الشركة المصرية لإنتاج الألكيل بنزين الطولي',
   labels: { 'Call':'اتصال','WhatsApp':'واتساب','Email':'إيميل','Website':'الموقع','Mobile':'الموبايل','Office':'المكتب','Fax':'الفاكس','Location':'العنوان','Contact Details':'بيانات الاتصال','Save Contact':'حفظ جهة الاتصال','Scan to connect':'امسح للتواصل','Close':'إغلاق','Download PNG':'تحميل الصورة' }
 };
@@ -2534,7 +2535,7 @@ const applyLang = () => {
   $('name').textContent = AR.name; $('title').textContent = AR.title; $('tagline').textContent = AR.tagline; $('foot').textContent = AR.company;
   document.querySelectorAll('#actions, #info, h2, .bar, .sheet').forEach(trText);
   document.querySelectorAll('#info .row').forEach(r => { const b = r.querySelector('b'), v = r.querySelector('.v'); if (!b || !v) return;
-    if (b.textContent === AR.labels.Location) v.textContent = AR.address; else v.classList.add('ltr'); });
+    if (b.textContent === AR.labels.Location) v.textContent = AR.address; else if (b.textContent === AR.labels.Office && v.textContent.includes('Ext.')) { const [n, x] = v.textContent.split('  ·  Ext. '); v.innerHTML = '<span dir="ltr">' + n + '</span>  ·  داخلي ' + x; } else v.classList.add('ltr'); });
 };
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { LANG = b.dataset.l; try { localStorage.setItem('cardLang', LANG); } catch {} location.reload(); }));
 const render = D => { window.__lastD = D;
@@ -2569,7 +2570,7 @@ $('social').innerHTML = [['fb','s-fb','Facebook',D.facebook],['ig','s-ig','Insta
 
 $('info').innerHTML = [
   D.mobile      && ['call',  'Mobile',  pretty(D.mobile),      'tel:' + D.mobile],
-  D.officePhone && ['office','Office',  pretty(D.officePhone), 'tel:' + D.officePhone],
+  D.officePhone && ['office','Office',  pretty(D.officePhone) + (D.officeExt ? '  ·  Ext. ' + D.officeExt : ''), 'tel:' + D.officePhone + (D.officeExt ? ',' + D.officeExt : '')],
   D.fax         && ['fax',   'Fax',     pretty(D.fax),         'tel:' + D.fax],
   D.email       && ['mail',  'Email',   D.email,               'mailto:' + D.email],
   D.website     && ['web',   'Website', D.website.replace(/^https?:\/\//,'').replace(/\/$/,''), D.website],
@@ -2586,7 +2587,7 @@ const makeVcard = (D, full) => { fullName = full;
 const v = s => String(s).replace(/[,;\\]/g, m => '\\' + m);
 vcard = ['BEGIN:VCARD','VERSION:3.0', `N:${v(D.lastName)};${v(D.firstName)};;;`, `FN:${v(full)}`,
   D.company && `ORG:${v(D.company)}`, D.title && `TITLE:${v(D.title)}`,
-  D.mobile && `TEL;TYPE=CELL:${D.mobile}`, D.officePhone && `TEL;TYPE=WORK,VOICE:${D.officePhone}`, D.fax && `TEL;TYPE=WORK,FAX:${D.fax}`,
+  D.mobile && `TEL;TYPE=CELL:${D.mobile}`, D.officePhone && `TEL;TYPE=WORK,VOICE:${D.officePhone}${D.officeExt ? ',' + D.officeExt : ''}`, D.fax && `TEL;TYPE=WORK,FAX:${D.fax}`,
   D.email && `EMAIL;TYPE=WORK,INTERNET:${D.email}`, D.website && `URL:${D.website}`,
   D.facebook && `URL;TYPE=Facebook:${D.facebook}`, D.instagram && `URL;TYPE=Instagram:${D.instagram}`,
   D.address && `ADR;TYPE=WORK:;;${v(D.address)};;;;`, 'END:VCARD'].filter(Boolean).join('\r\n');
