@@ -62,7 +62,7 @@ h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:clam
 .orn::before,.orn::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .orn::after{background:linear-gradient(90deg,var(--gold),transparent)}
 .orn svg{width:18px;height:16px;flex:none}
-.tag{margin:20px auto 0;max-width:62ch;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(17px,2.6vw,20px);line-height:1.6;color:rgba(244,241,232,.86);text-align:center;padding:0 6px}
+.tag{margin:20px auto 0;max-width:62ch;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(17px,2.6vw,20px);line-height:1.6;color:rgba(244,241,232,.86);text-align:justify;text-align-last:center;hyphens:none;padding:0 6px}
 .tag::before{content:'\201C';color:var(--gold);font-size:1.8em;line-height:0;vertical-align:-.35em;margin-inline-end:4px}
 .tag::after{content:'\201D';color:var(--gold);font-size:1.8em;line-height:0;vertical-align:-.35em;margin-inline-start:4px}
 .actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2.4vw,18px);margin-top:36px}
@@ -190,7 +190,7 @@ const DATA = {
   photo:     "",          // ارفع صورتك جنب الملف باسم photo.jpg واكتب هنا "photo.jpg"
   logo:      "logo-dark.png",
   gallery:   "slide1.jpg,slide2.jpg",      // صور تتعرض ورا اللوجو، افصل بينها بفاصلة
-  tagline:   "In a world driven by change, true leadership remains a source of inspiration and a fuel for enthusiasm. Our commitment to excellence and sustainable practices empowers us to turn challenges into opportunities. We embrace tomorrow with passion and purpose, leading the way toward a brighter, more sustainable energy future.",
+  tagline:   "In a world driven by change, true leadership remains an example that inspires and an inexhaustible fuel for enthusiasm. We believe that success is never handed to us; it is built through sweat, excellence, and relentless hard work, and that is how we turn every challenge into an opportunity. We move forward with confidence, for certainty in God fills our hearts, and our trust in Him gives us a strength greater than any challenge. We embrace tomorrow with passion and purpose, leading the way with steadfastness toward a brighter future.",
   mobile:    "+201055000133",
   whatsapp:  "201055000133",          // من غير + ولا مسافات
   officePhone: "+2033426010",
@@ -2520,7 +2520,7 @@ const $ = id => document.getElementById(id);
 const AR = {
   name: 'تامر صلاح',
   title: 'مدير عام مساعد نظم التشغيل الرئيسية – تكنولوجيا المعلومات',
-  tagline: 'في عالمٍ يقوده التغيير، تبقى القيادة الحقيقية مصدرًا للإلهام ووقودًا للحماس. إنّ التزامنا بالتميّز والممارسات المستدامة يمكّننا من تحويل التحديات إلى فرص. نستقبل الغد بشغفٍ وهدف، ونمضي في الريادة نحو مستقبلٍ أكثر إشراقًا واستدامةً للطاقة.',
+  tagline: 'في عالمٍ يقوده التغيير، تبقى القيادةُ الحقيقيةُ قدوةً تُلهِم، ووقودًا لا ينضب للحماس. نؤمن بأنّ النجاحَ لا يُهدى، بل يُصنَع بالعرقِ والتميّزِ والعملِ الدؤوب؛ وبذلك نحوّل كلَّ تحدٍّ إلى فرصة. نخطو بثقةٍ؛ لأنّ اليقينَ بالله يملأ قلوبَنا، والتوكّلَ عليه يمنحنا قوةً تفوق كلَّ التحديات. نستقبل الغدَ بشغفٍ وهدفٍ، ونمضي في الريادة بثباتٍ نحو مستقبلٍ أكثرَ إشراقًا.',
   address: 'شارع البترول، طريق وادي القمر، مرغم، الإسكندرية، مصر',
   company: 'إيلاب – الشركة المصرية لإنتاج الألكيل بنزين الخطي',
   labels: { 'Call':'اتصال','WhatsApp':'واتساب','Email':'بريد إلكتروني','Website':'الموقع الإلكتروني','Mobile':'موبايل','Company':'الشركة','Fax':'الفاكس','Location':'العنوان','Contact Details':'بيانات الاتصال','Save Contact':'حفظ جهة الاتصال','Scan to connect':'امسح للتواصل','Close':'إغلاق','Download PNG':'تحميل الصورة' }
