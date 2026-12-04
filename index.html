@@ -68,7 +68,7 @@ h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:clam
 .orn::before,.orn::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .orn::after{background:linear-gradient(90deg,var(--gold),transparent)}
 .orn svg{width:18px;height:16px;flex:none}
-.tag{margin:20px auto 0;max-width:62ch;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(17px,2.6vw,20px);line-height:1.6;color:rgba(244,241,232,.86);text-align:justify;text-align-last:center;hyphens:none;text-wrap:pretty;padding:0 6px}
+.tag{margin:20px auto 0;max-width:66ch;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(17px,2.6vw,20px);line-height:1.6;color:rgba(244,241,232,.86);text-align:justify;text-align-last:center;hyphens:none;text-wrap:pretty;padding:0 6px}
 .tag::before{content:'\201C';color:var(--gold);font-size:1.8em;line-height:0;vertical-align:-.35em;margin-inline-end:4px}
 .tag::after{content:'\201D';color:var(--gold);font-size:1.8em;line-height:0;vertical-align:-.35em;margin-inline-start:4px}
 .actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2.4vw,18px);margin-top:36px}
@@ -2660,7 +2660,7 @@ function logoIn() { if (logoStarted) return; logoStarted = true; const el = $('l
   wait(); }
 let twTimer = 0, twObs = null;
 const typeTag = () => {
-  const el = $('tagline'); const full = el.dataset.full = el.textContent; clearInterval(twTimer); if (twObs) twObs.disconnect();
+  const el = $('tagline'); const full = el.dataset.full = el.textContent.split(/(?<=[.!?؟؛;])\s+/).map(seg => { const w = seg.trim().split(/\s+/); if (w.length <= 6) return w.join('\u00A0'); return w.slice(0, 3).join('\u00A0') + ' ' + w.slice(3, -2).join(' ') + ' ' + w.slice(-2).join('\u00A0'); }).join(' ').replace(/(^|[\s\u00A0])(a|an|the|and|or|but|is|it|to|of|in|on|for|with|that|by|as|at|we|our|us|his|him|into|from|we|any|every) +/gi, (m, p, w) => p + w + '\u00A0').replace(/(^|[\s\u00A0])(a|an|the|and|or|but|is|it|to|of|in|on|for|with|that|by|as|at|we|our|us|his|him|into|from|we|any|every) +/gi, (m, p, w) => p + w + '\u00A0'); el.textContent = full; clearInterval(twTimer); if (twObs) twObs.disconnect();
   if (!full) return;
   const chars = Array.from(full); let i = 0;
   const shown = document.createElement('span'), caret = document.createElement('span'), rest = document.createElement('span');
