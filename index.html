@@ -163,7 +163,7 @@ html[dir=rtl] h2::after{background:linear-gradient(270deg,var(--line),transparen
 .tag .tw-r{color:transparent}
 .tag .tw-c{display:inline-block;width:2px;height:1em;background:var(--gold);vertical-align:-.12em;margin:0 1px;animation:twBlink .8s steps(1) infinite}
 @keyframes twBlink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*:not(#intro):not(#intro *):not(.tw-c),*:not(#intro *)::before,*:not(#intro *)::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -176,8 +176,7 @@ html[dir=rtl] h2::after{background:linear-gradient(270deg,var(--line),transparen
 </div>
 <script>
 (function(){var el=document.getElementById('intro');var seen=false;try{seen=sessionStorage.getItem('introSeen')==='1'}catch(e){}
-var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(seen||reduce){el.remove();return}
+if(seen){el.remove();return}
 var t=el.querySelector('.sig'),name='Tamer Salah';
 name.split('').forEach(function(ch,i){var s=document.createElementNS('http://www.w3.org/2000/svg','tspan');s.textContent=ch;s.style.animationDelay=(i*.075)+'s';t.appendChild(s)});
 var done=false,close=function(){if(done)return;done=true;el.classList.add('out');try{sessionStorage.setItem('introSeen','1')}catch(e){}setTimeout(function(){el.remove()},800)};
@@ -2639,7 +2638,7 @@ typeTag();
 let twTimer = 0, twObs = null;
 const typeTag = () => {
   const el = $('tagline'); const full = el.dataset.full = el.textContent; clearInterval(twTimer); if (twObs) twObs.disconnect();
-  if (!full || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!full) return;
   const chars = Array.from(full); let i = 0;
   const shown = document.createElement('span'), caret = document.createElement('span'), rest = document.createElement('span');
   caret.className = 'tw-c'; rest.className = 'tw-r'; shown.textContent = ''; rest.textContent = full; el.replaceChildren(shown, caret, rest);
