@@ -123,10 +123,18 @@ h2::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--li
 .avatar::before{content:'';position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(from 0deg,var(--gold3),var(--gold2),#fff8dc,var(--gold),var(--gold3),var(--gold2),var(--gold3));animation:spin 9s linear infinite}
 .avatar::after{content:'';position:absolute;inset:-18px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,175,55,.28),transparent);z-index:-1}
 .avatar img{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 20%;display:block;border:4px solid var(--onyx);background:#222}
-.corp{display:flex;align-items:center;justify-content:center;margin-top:22px;position:relative}
-.corp::before{content:"";position:absolute;width:190px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(66,174,75,.30),transparent);filter:blur(8px)}
-.corp img{position:relative;height:70px;width:auto;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.7));transition:transform .3s}
-.corp img:hover{transform:scale(1.05)}
+.corp{position:relative;width:min(92vw,420px);aspect-ratio:420/150;margin:20px auto 0;display:flex;align-items:center;justify-content:center}
+.corp::before{content:"";position:absolute;left:50%;top:50%;width:230px;height:130px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(212,175,55,.22),rgba(66,174,75,.12) 55%,transparent);filter:blur(10px)}
+.corp .frame-x{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.corp .frame-x .gl{stroke:url(#emG);fill:none}
+.corp .frame-x .plate{fill:url(#emP)}
+.corp .lw{position:relative;height:54.7%;transition:transform .4s}
+.corp .lw:hover{transform:scale(1.05)}
+.corp img{position:relative;height:100%;width:auto;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.75))}
+.corp .shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,248,220,.85) 50%,transparent 60%) no-repeat;background-size:300% 100%;background-position:150% 0;-webkit-mask-size:100% 100%;mask-size:100% 100%;mix-blend-mode:screen;animation:emShine 4.5s ease-in-out 1.2s infinite}
+@keyframes emShine{0%{background-position:150% 0}45%,100%{background-position:-50% 0}}
+.corp .spark{transform-origin:center;transform-box:fill-box;animation:emSpark 4.5s ease-in-out 1.2s infinite}
+@keyframes emSpark{0%,40%{opacity:0;transform:scale(.3) rotate(0)}48%{opacity:1;transform:scale(1) rotate(45deg)}60%,100%{opacity:0;transform:scale(.3) rotate(90deg)}}
 .corp .fallback{font-weight:800;color:#256b4f}
 .lang{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:20;display:flex;border:1px solid var(--line);border-radius:999px;background:rgba(10,12,18,.65);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:3px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
 .lang button{font:600 13px Cairo,Montserrat,sans-serif;color:var(--soft);background:none;border:0;border-radius:999px;padding:7px 13px;cursor:pointer;min-width:44px;min-height:34px}
@@ -163,7 +171,7 @@ html[dir=rtl] h2::after{background:linear-gradient(270deg,var(--line),transparen
 .tag .tw-r{color:transparent}
 .tag .tw-c{display:inline-block;width:2px;height:1em;background:var(--gold);vertical-align:-.12em;margin:0 1px;animation:twBlink .8s steps(1) infinite}
 @keyframes twBlink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){*:not(#intro):not(#intro *):not(.tw-c),*:not(#intro *)::before,*:not(#intro *)::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*:not(#intro):not(#intro *):not(.tw-c):not(.shine):not(.spark),*:not(#intro *)::before,*:not(#intro *)::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -2602,7 +2610,7 @@ $('foot').textContent = D.company;
 
 
 const lg = $('logo'); lg.innerHTML = '';
-if (D.logo) { const im = new Image(); im.alt = 'ELAB'; im.src = D.logo; im.onerror = () => { lg.innerHTML = '<span class="fallback">ELAB</span>'; }; lg.appendChild(im); }
+if (D.logo) { lg.insertAdjacentHTML('beforeend', '<svg class="frame-x" viewBox="0 0 420 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="emG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f6d1f"/><stop offset=".35" stop-color="#f5e6a8"/><stop offset=".6" stop-color="#d4af37"/><stop offset="1" stop-color="#8f6d1f"/></linearGradient><linearGradient id="emL" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="88" y2="0"><stop offset="0" stop-color="#d4af37" stop-opacity="0"/><stop offset="1" stop-color="#d4af37"/></linearGradient><linearGradient id="emR" gradientUnits="userSpaceOnUse" x1="410" y1="0" x2="332" y2="0"><stop offset="0" stop-color="#d4af37" stop-opacity="0"/><stop offset="1" stop-color="#d4af37"/></linearGradient><radialGradient id="emP" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="#1b2130"/><stop offset="1" stop-color="#07090e"/></radialGradient></defs><polygon class="plate" points="210,6 318,32 318,118 210,144 102,118 102,32"/><polygon class="gl" stroke-width="2.4" points="210,6 318,32 318,118 210,144 102,118 102,32"/><polygon class="gl" stroke-width=".9" opacity=".55" points="210,15 309,39 309,111 210,135 111,111 111,39"/><line x1="10" y1="75" x2="88" y2="75" stroke="url(#emL)" stroke-width="1.2"/><line x1="332" y1="75" x2="410" y2="75" stroke="url(#emR)" stroke-width="1.2"/><path d="M96 75l6-6 6 6-6 6z" fill="#d4af37"/><path d="M312 75l6-6 6 6-6 6z" fill="#d4af37"/><circle cx="210" cy="6" r="3" fill="#f5e6a8"/><circle cx="210" cy="144" r="3" fill="#f5e6a8"/><path class="spark" d="M302 36l2.2 6.8 6.8 2.2-6.8 2.2-2.2 6.8-2.2-6.8-6.8-2.2 6.8-2.2z" fill="#fff8dc"/></svg>'); const w = document.createElement('div'); w.className = 'lw'; const im = new Image(); im.alt = 'ELAB'; im.src = D.logo; im.onerror = () => { lg.innerHTML = '<span class="fallback">ELAB</span>'; }; const sh = document.createElement('span'); sh.className = 'shine'; sh.style.webkitMaskImage = sh.style.maskImage = 'url("' + D.logo + '")'; w.append(im, sh); lg.appendChild(w); }
 else lg.innerHTML = '<span class="fallback">ELAB</span>';
 const av = $('av'); av.src = D.photo ? D.photo + '?v=1796394773715' : ''; av.parentElement.style.display = D.photo ? '' : 'none';
 $('tagline').textContent = D.tagline || '';
