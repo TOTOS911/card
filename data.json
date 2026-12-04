@@ -3,7 +3,7 @@
   "lastName": "Salah",
   "title": "Assistant General Manager For Main Operating Systems, Information Technology",
   "company": "ELAB - Egyptian Linear Alkyl Benzene",
-  "photo": "",
+  "photo": "photo.jpg",
   "logo": "logo.png",
   "tagline": "In a World Driven by Change, True Leadership Inspires Action and Fuels Motivation. Our Commitment to Excellence and Sustainable Practices Empowers Us to Transform Challenges into Opportunities. We Embrace the Future with Passion and Purpose, Leading the Way Towards a Brighter, More Sustainable Energy Landscape.",
   "mobile": "+201055000133",
@@ -14,5 +14,6 @@
   "address": "Petroleum Street, Wadi EL-Kamar Road, Merghem, Alexandria, Egypt",
   "facebook": "https://www.facebook.com/totos911",
   "instagram": "https://www.instagram.com/totos911",
-  "fax": "+2033426012"
+  "fax": "+2033426012",
+  "gallery": ""
 }
