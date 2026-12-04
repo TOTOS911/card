@@ -8,7 +8,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="ELAB">
 <meta property="og:title" content="Tamer Salah | ELAB">
-<meta property="og:description" content="Assistant General Manager For Main Operating Systems, Information Technology — ELAB">
+<meta property="og:description" content="Assistant General Manager for Main Operating Systems, Information Technology — ELAB">
 <meta property="og:url" content="https://tamersalah-elab.github.io/card/">
 <meta property="og:image" content="https://tamersalah-elab.github.io/card/og.jpg">
 <meta property="og:image:secure_url" content="https://tamersalah-elab.github.io/card/og.jpg">
@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tamersalah-elab.github.io/card/og.jpg">
-<meta name="description" content="Tamer Salah - Assistant General Manager For Main Operating Systems, ELAB">
+<meta name="description" content="Tamer Salah – Assistant General Manager for Main Operating Systems, Information Technology – ELAB">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -185,8 +185,8 @@ html[dir=rtl] h2::after{background:linear-gradient(270deg,var(--line),transparen
 const DATA = {
   firstName: "Tamer",
   lastName:  "Salah",
-  title:     "Assistant General Manager For Main Operating Systems, Information Technology",
-  company:   "ELAB - Egyptian Linear Alkyl Benzene",
+  title:     "Assistant General Manager for Main Operating Systems, Information Technology",
+  company:   "ELAB – Egyptian Linear Alkyl Benzene",
   photo:     "",          // ارفع صورتك جنب الملف باسم photo.jpg واكتب هنا "photo.jpg"
   logo:      "logo-dark.png",
   gallery:   "slide1.jpg,slide2.jpg",      // صور تتعرض ورا اللوجو، افصل بينها بفاصلة
@@ -198,7 +198,7 @@ const DATA = {
   fax:       "+2033426012",
   email:     "Tamer.Salah@elab-eg.com",
   website:   "https://www.elab-eg.com/",
-  address:   "Petroleum Street, Wadi EL-Kamar Road, Merghem, Alexandria, Egypt",
+  address:   "Petroleum Street, Wadi El-Kamar Road, Merghem, Alexandria, Egypt",
   facebook:  "",          // مثال: "https://www.facebook.com/اسمك"
   instagram: ""           // مثال: "https://www.instagram.com/اسمك"
 };
@@ -2523,7 +2523,7 @@ const AR = {
   tagline: 'في عالمٍ يقوده التغيير، تبقى القيادة الحقيقية مصدرًا للإلهام ووقودًا للحماس. إنّ التزامنا بالتميّز والممارسات المستدامة يمكّننا من تحويل التحديات إلى فرص. نستقبل الغد بشغفٍ وهدف، ونمضي في الريادة نحو مستقبلٍ أكثر إشراقًا واستدامةً للطاقة.',
   address: 'شارع البترول، طريق وادي القمر، مرغم، الإسكندرية، مصر',
   company: 'إيلاب – الشركة المصرية لإنتاج الألكيل بنزين الخطي',
-  labels: { 'Call':'اتصال','WhatsApp':'واتساب','Email':'بريد إلكتروني','Website':'الموقع','Mobile':'الموبايل','Office':'المكتب','Fax':'الفاكس','Location':'العنوان','Contact Details':'بيانات الاتصال','Save Contact':'حفظ جهة الاتصال','Scan to connect':'امسح للتواصل','Close':'إغلاق','Download PNG':'تحميل الصورة' }
+  labels: { 'Call':'اتصال','WhatsApp':'واتساب','Email':'بريد إلكتروني','Website':'الموقع الإلكتروني','Mobile':'المحمول','Company':'الشركة','Fax':'الفاكس','Location':'العنوان','Contact Details':'بيانات الاتصال','Save Contact':'حفظ جهة الاتصال','Scan to connect':'امسح للتواصل','Close':'إغلاق','Download PNG':'تحميل الصورة' }
 };
 let LANG = 'en'; try { LANG = localStorage.getItem('cardLang') || ((navigator.language||'').startsWith('ar') ? 'ar' : 'en'); } catch {}
 const trText = (root) => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const k = n.nodeValue.trim(); if (AR.labels[k]) n.nodeValue = n.nodeValue.replace(k, AR.labels[k]); } };
@@ -2533,9 +2533,9 @@ const applyLang = () => {
   document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === LANG));
   if (!ar) return;
   $('name').textContent = AR.name; $('title').textContent = AR.title; $('tagline').textContent = AR.tagline; $('foot').textContent = AR.company;
-  document.querySelectorAll('#actions, #info, h2, .bar, .sheet').forEach(trText);
+  document.querySelectorAll('#actions, #info, h2, .bar, .sheet').forEach(trText); document.querySelectorAll('#actions .act').forEach(x => { const t = x.lastChild; if (t && t.nodeValue === 'الموقع الإلكتروني') t.nodeValue = 'الموقع'; });
   document.querySelectorAll('#info .row').forEach(r => { const b = r.querySelector('b'), v = r.querySelector('.v'); if (!b || !v) return;
-    if (b.textContent === AR.labels.Location) v.textContent = AR.address; else if (b.textContent === AR.labels.Office && v.textContent.includes('Ext.')) { const [n, x] = v.textContent.split('  ·  Ext. '); v.innerHTML = '<span dir="ltr">' + n + '</span>  ·  داخلي ' + x; } else v.classList.add('ltr'); });
+    if (b.textContent === AR.labels.Location) v.textContent = AR.address; else if (b.textContent === AR.labels.Company && v.textContent.includes('Ext.')) { const [n, x] = v.textContent.split('  ·  Ext. '); v.innerHTML = '<span dir="ltr">' + n + '</span>  ·  داخلي ' + x; } else v.classList.add('ltr'); });
 };
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { LANG = b.dataset.l; try { localStorage.setItem('cardLang', LANG); } catch {} location.reload(); }));
 const render = D => { window.__lastD = D;
@@ -2570,7 +2570,7 @@ $('social').innerHTML = [['fb','s-fb','Facebook',D.facebook],['ig','s-ig','Insta
 
 $('info').innerHTML = [
   D.mobile      && ['call',  'Mobile',  pretty(D.mobile),      'tel:' + D.mobile],
-  D.officePhone && ['office','Office',  pretty(D.officePhone) + (D.officeExt ? '  ·  Ext. ' + D.officeExt : ''), 'tel:' + D.officePhone + (D.officeExt ? ',' + D.officeExt : '')],
+  D.officePhone && ['office','Company',  pretty(D.officePhone) + (D.officeExt ? '  ·  Ext. ' + D.officeExt : ''), 'tel:' + D.officePhone + (D.officeExt ? ',' + D.officeExt : '')],
   D.fax         && ['fax',   'Fax',     pretty(D.fax),         'tel:' + D.fax],
   D.email       && ['mail',  'Email',   D.email,               'mailto:' + D.email],
   D.website     && ['web',   'Website', D.website.replace(/^https?:\/\//,'').replace(/\/$/,''), D.website],
