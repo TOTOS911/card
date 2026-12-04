@@ -57,7 +57,8 @@ h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:clam
   background:linear-gradient(100deg,var(--gold3) 0%,var(--gold2) 22%,#fff8dc 30%,var(--gold) 45%,var(--gold3) 60%,var(--gold2) 80%,var(--gold) 100%);background-size:250% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 7s ease-in-out infinite;filter:drop-shadow(0 4px 18px rgba(212,175,55,.25))}
 @keyframes foil{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
-.title{color:var(--soft);font-size:clamp(13.5px,2vw,16px);font-weight:500;line-height:1.7;margin:14px auto 0;max-width:46ch;letter-spacing:.3px}
+.title{color:var(--soft);font-size:clamp(13.5px,2vw,16px);font-weight:500;line-height:1.7;margin:14px auto 0;max-width:52ch;letter-spacing:.3px}
+.title .t1{display:block;color:var(--gold2);font-weight:600;letter-spacing:.6px}.title .t2{display:block}.title .nw{white-space:nowrap}
 .orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto 0;width:min(320px,80%)}
 .orn::before,.orn::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .orn::after{background:linear-gradient(90deg,var(--gold),transparent)}
@@ -2532,12 +2533,13 @@ const applyLang = () => {
   document.documentElement.lang = ar ? 'ar' : 'en'; document.documentElement.dir = ar ? 'rtl' : 'ltr';
   document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === LANG));
   if (!ar) return;
-  $('name').textContent = AR.name; $('title').textContent = AR.title; $('tagline').textContent = AR.tagline; $('foot').textContent = AR.company;
+  $('name').textContent = AR.name; setTitle(AR.title, ' نظم '); $('tagline').textContent = AR.tagline; $('foot').textContent = AR.company;
   document.querySelectorAll('#actions, #info, h2, .bar, .sheet').forEach(trText); document.querySelectorAll('#actions .act').forEach(x => { const t = x.lastChild; if (t && t.nodeValue === 'الموقع الإلكتروني') t.nodeValue = 'الموقع'; });
   document.querySelectorAll('#info .row').forEach(r => { const b = r.querySelector('b'), v = r.querySelector('.v'); if (!b || !v) return;
     if (b.textContent === AR.labels.Location) v.textContent = AR.address; else if (b.textContent === AR.labels.Company && v.textContent.includes('Ext.')) { const [n, x] = v.textContent.split('  ·  Ext. '); v.innerHTML = '<span dir="ltr">' + n + '</span>  ·  داخلي ' + x; } else v.classList.add('ltr'); });
 };
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { LANG = b.dataset.l; try { localStorage.setItem('cardLang', LANG); } catch {} location.reload(); }));
+const setTitle = (t, sep) => { const el = $('title'); const i = t.indexOf(sep); if (i < 0) { el.textContent = t; return; } const a = document.createElement('span'), b = document.createElement('span'); a.className = 't1'; b.className = 't2'; a.textContent = t.slice(0, i); const rest = t.slice(i + 1), k = rest.indexOf(', '); if (k < 0) b.textContent = rest; else { const x = document.createElement('span'), y = document.createElement('span'); x.className = y.className = 'nw'; x.textContent = rest.slice(0, k + 1); y.textContent = rest.slice(k + 2); b.append(x, ' ', y); } el.replaceChildren(a, b); };
 const render = D => { window.__lastD = D;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svg = k => `<svg viewBox="0 0 24 24" fill-rule="evenodd">${P[k]}</svg>`;
@@ -2546,7 +2548,7 @@ const pretty = p => p.replace(/^\+20/, '0');
 const full = `${D.firstName} ${D.lastName}`.trim();
 
 $('name').textContent = full;
-$('title').textContent = D.title;
+setTitle(D.title, ' for ');
 $('foot').textContent = D.company;
 
 
