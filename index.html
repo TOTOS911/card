@@ -2701,28 +2701,8 @@ $('save').addEventListener('click', () => {
 /* QR بلينك الصفحة نفسها — بيشتغل بعد الرفع على الهوست */
 const pageUrl = location.href.split('#')[0].split('?')[0];
 const cv = $('qr'), cx = cv.getContext('2d');
-const drawQR = () => {
-  const q = qrcode(0, 'H'); q.addData(pageUrl); q.make();
-  const n = q.getModuleCount(), S = cv.width, m = 4, cell = S / (n + m * 2), N = '#0b2e59';
-  cx.fillStyle = '#fff'; cx.fillRect(0, 0, S, S);
-  const fin = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
-  cx.fillStyle = N;
-  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c) && !fin(r, c)) {
-    const x = (c + m) * cell, y = (r + m) * cell;
-    cx.beginPath(); cx.roundRect(x, y, cell + .5, cell + .5, cell * .22); cx.fill();
-  }
-  [[0,0],[0,n-7],[n-7,0]].forEach(([r, c]) => {
-    const x = (c + m) * cell, y = (r + m) * cell;
-    cx.fillStyle = N; cx.beginPath(); cx.roundRect(x, y, 7 * cell, 7 * cell, cell * 1.8); cx.fill();
-    cx.fillStyle = '#fff'; cx.beginPath(); cx.roundRect(x + cell, y + cell, 5 * cell, 5 * cell, cell * 1.2); cx.fill();
-    cx.fillStyle = N; cx.beginPath(); cx.roundRect(x + 2 * cell, y + 2 * cell, 3 * cell, 3 * cell, cell * .8); cx.fill();
-  });
-  const bw = S * .2, bh = S * .095, bx = (S - bw) / 2, by = (S - bh) / 2;
-  cx.fillStyle = '#fff'; cx.beginPath(); cx.roundRect(bx - 10, by - 10, bw + 20, bh + 20, 24); cx.fill();
-  cx.fillStyle = N; cx.beginPath(); cx.roundRect(bx, by, bw, bh, 18); cx.fill();
-  cx.fillStyle = '#fff'; cx.font = `900 ${bh * .52}px Cairo, Arial, sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
-  cx.fillText('ELAB', S / 2, S / 2 + 2);
-};
+const qrImg = new Image(); qrImg.src = 'qr-card.svg';
+const drawQR = () => { const S = cv.width; cx.fillStyle = '#fff'; cx.fillRect(0, 0, S, S); const go = () => { cx.imageSmoothingEnabled = false; cx.drawImage(qrImg, 0, 0, S, S); }; if (qrImg.complete && qrImg.naturalWidth) go(); else qrImg.onload = go; };
 $('qrUrl').textContent = pageUrl;
 $('qrBtn').addEventListener('click', () => { drawQR(); $('modal').classList.add('on'); });
 $('qrClose').addEventListener('click', () => $('modal').classList.remove('on'));
