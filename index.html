@@ -72,7 +72,8 @@ h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:clam
 .tag.lines{white-space:pre-line;text-align:center;text-wrap:nowrap;width:max-content;max-width:100%;line-height:2.1}
 .tag::before{content:'\201C';color:var(--gold);font-size:1.8em;line-height:0;vertical-align:-.35em;margin-inline-end:4px}
 .tag::after{content:'\201D';color:var(--gold);font-size:1.8em;line-height:0;vertical-align:-.35em;margin-inline-start:4px}
-.actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2.4vw,18px);margin-top:36px}
+.social{display:none!important}
+.actions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,2.4vw,18px);margin-top:36px}
 .act{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;color:var(--soft);font-size:12.5px;font-weight:600;letter-spacing:.4px}
 .act .b{position:relative;width:100%;max-width:110px;aspect-ratio:1;border-radius:24px;display:flex;align-items:center;justify-content:center;
   background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
@@ -119,6 +120,7 @@ h2::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--li
 .sheet .btns{display:flex;gap:10px;margin-top:18px}
 .sheet .btn{flex:1;font-size:15px;min-height:50px}
 .dl{background:linear-gradient(135deg,#b8902f,var(--gold2) 50%,var(--gold));color:#1d1503}.cl{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line)}
+@media(max-width:560px){.actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:420px){.act{font-size:11.5px}.act .b{border-radius:20px}}
 .avatar{position:relative;width:clamp(170px,46vw,220px);aspect-ratio:1;margin:6px auto 26px;border-radius:50%;padding:4px;animation:rise .9s cubic-bezier(.2,.9,.3,1) both}
 .avatar::before{content:'';position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(from 0deg,var(--gold3),var(--gold2),#fff8dc,var(--gold),var(--gold3),var(--gold2),var(--gold3));animation:spin 9s linear infinite}
@@ -2592,7 +2594,7 @@ const AR = {
   tagline: 'في عالمٍ يقوده التغيير، تبقى القيادةُ الحقيقيةُ قدوةً تُلهِم، ووقودًا لا ينضب للحماس. نؤمن بأنّ النجاحَ لا يُهدى، بل يُصنَع بالعرقِ والتميّزِ والعملِ الدؤوب؛ وبذلك نحوّل كلَّ تحدٍّ إلى فرصة. نخطو بثقةٍ؛ لأنّ اليقينَ بالله يملأ قلوبَنا، والتوكّلَ عليه يمنحنا قوةً تفوق كلَّ التحديات. نستقبل الغدَ بشغفٍ وهدفٍ، ونمضي في الريادة بثباتٍ نحو مستقبلٍ أكثرَ إشراقًا.',
   address: 'شارع البترول، طريق وادي القمر، مرغم، الإسكندرية، مصر',
   company: 'إيلاب – الشركة المصرية لإنتاج الألكيل بنزين الخطي',
-  labels: { 'Call':'اتصال','WhatsApp':'واتساب','Email':'بريد إلكتروني','Website':'الموقع الإلكتروني','Mobile':'موبايل','Company':'الشركة','Fax':'الفاكس','Location':'العنوان','Directions':'الاتجاهات','Share':'مشاركة','Link copied':'تم نسخ الرابط','Contact Details':'بيانات الاتصال','Save Contact':'حفظ جهة الاتصال','Scan to connect':'امسح للتواصل','Close':'إغلاق','Download PNG':'تحميل الصورة' }
+  labels: { 'Call':'اتصال','WhatsApp':'واتساب','Email':'بريد إلكتروني','Website':'الموقع الإلكتروني','Mobile':'موبايل','Company':'الشركة','Fax':'الفاكس','Location':'العنوان','Facebook':'فيسبوك','Instagram':'إنستجرام','Directions':'الاتجاهات','Share':'مشاركة','Link copied':'تم نسخ الرابط','Contact Details':'بيانات الاتصال','Save Contact':'حفظ جهة الاتصال','Scan to connect':'امسح للتواصل','Close':'إغلاق','Download PNG':'تحميل الصورة' }
 };
 let LANG = 'en'; try { LANG = localStorage.getItem('cardLang') || ((navigator.language||'').startsWith('ar') ? 'ar' : 'en'); } catch {}
 const trText = (root) => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const k = n.nodeValue.trim(); if (AR.labels[k]) n.nodeValue = n.nodeValue.replace(k, AR.labels[k]); } };
@@ -2630,7 +2632,9 @@ $('actions').innerHTML = [
   D.mobile   && ['call','c-call','Call',     'tel:' + D.mobile],
   D.whatsapp && ['wa',  'c-wa',  'WhatsApp', 'https://wa.me/' + D.whatsapp],
   D.email    && ['mail','c-mail','Email',    'mailto:' + D.email],
-  D.website  && ['web', 'c-web', 'Website',  D.website]
+  D.website  && ['web', 'c-web', 'Website',  D.website],
+  D.facebook && ['fb',  'c-fb',  'Facebook', D.facebook],
+  D.instagram && ['ig', 'c-ig',  'Instagram', D.instagram]
 ].filter(Boolean).map(([k,c,l,h]) =>
   `<a class="act" href="${esc(h)}"${ext(h)}><span class="b ${c}">${svg(k)}</span>${l}</a>`).join('');
 
@@ -2661,7 +2665,7 @@ function logoIn() { if (logoStarted) return; logoStarted = true; const el = $('l
   wait(); }
 let twTimer = 0, twObs = null;
 const typeTag = () => {
-  const el = $('tagline'); const raw = el.textContent.replace(/\s+/g, ' ').trim(); const wide = el.clientWidth > 480; const brk = LANG === 'ar' ? /(للحماس\.|الدؤوب؛|قلوبَنا،|وهدفٍ،)\s+/g : /(by change,|enthusiasm\.|hard work,|confidence,|any challenge\.)\s+/g; const arLines = wide && (raw.match(brk) || []).length >= 3; el.classList.toggle('lines', arLines); el.style.fontSize = ''; const full = el.dataset.full = arLines ? raw.replace(brk, '$1\n').split('\n').map(l => l.replace(/ /g, '\u00A0')).join('\n') : wide ? raw.split(/(?<=[،,؛;.!?؟])\s+/).flatMap(u => { if (u.length <= 62) return [u]; const m = u.length / 2; let k = -1, best = 1e9; u.replace(/ /g, (s, i) => { if (Math.abs(i - m) < best) { best = Math.abs(i - m); k = i; } return s; }); return [u.slice(0, k), u.slice(k + 1)]; }).map(u => u.replace(/ /g, '\u00A0')).join(' ') : raw.split(/(?<=[.!?؟؛;])\s+/).map(seg => { const w = seg.split(' '); return w.length <= 4 ? w.join('\u00A0') : w.slice(0, 2).join('\u00A0') + ' ' + w.slice(2, -2).join(' ') + ' ' + w.slice(-2).join('\u00A0'); }).join(' '); el.textContent = full; if (arLines) { let fs = parseFloat(getComputedStyle(el).fontSize); while (el.scrollWidth > el.clientWidth + 1 && fs > 11) { fs -= .5; el.style.fontSize = fs + 'px'; } } clearInterval(twTimer); if (twObs) twObs.disconnect();
+  const el = $('tagline'); const raw = el.textContent.replace(/\s+/g, ' ').trim(); const wide = el.clientWidth > 480; const arLines = wide && LANG === 'ar' && /للحماس\./.test(raw); el.classList.toggle('lines', arLines); const full = el.dataset.full = arLines ? raw.replace(/(للحماس\.|الدؤوب؛|قلوبَنا،|وهدفٍ،)\s+/g, '$1\n').split('\n').map(l => l.replace(/ /g, '\u00A0')).join('\n') : wide ? raw.split(/(?<=[،,؛;.!?؟])\s+/).flatMap(u => { if (u.length <= 62) return [u]; const m = u.length / 2; let k = -1, best = 1e9; u.replace(/ /g, (s, i) => { if (Math.abs(i - m) < best) { best = Math.abs(i - m); k = i; } return s; }); return [u.slice(0, k), u.slice(k + 1)]; }).map(u => u.replace(/ /g, '\u00A0')).join(' ') : raw.split(/(?<=[.!?؟؛;])\s+/).map(seg => { const w = seg.split(' '); return w.length <= 4 ? w.join('\u00A0') : w.slice(0, 2).join('\u00A0') + ' ' + w.slice(2, -2).join(' ') + ' ' + w.slice(-2).join('\u00A0'); }).join(' '); el.textContent = full; clearInterval(twTimer); if (twObs) twObs.disconnect();
   if (!full) return;
   const chars = Array.from(full); let i = 0;
   const shown = document.createElement('span'), caret = document.createElement('span'), rest = document.createElement('span');
