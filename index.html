@@ -126,6 +126,8 @@ h2::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--li
 .cover::before{content:'';position:absolute;left:50%;top:6%;width:120%;height:80%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(212,175,55,.16),rgba(212,175,55,.05) 60%,transparent);filter:blur(10px);z-index:0}
 .cover img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;-webkit-mask-image:radial-gradient(ellipse 48% 62% at 50% 42%,#000 45%,rgba(0,0,0,.55) 72%,transparent 100%),linear-gradient(to right,transparent 2%,#000 30%,#000 70%,transparent 98%),linear-gradient(to bottom,transparent 0,#000 8%,#000 60%,transparent 97%);-webkit-mask-composite:source-in,source-in;mask-image:radial-gradient(ellipse 48% 62% at 50% 42%,#000 45%,rgba(0,0,0,.55) 72%,transparent 100%),linear-gradient(to right,transparent 2%,#000 30%,#000 70%,transparent 98%),linear-gradient(to bottom,transparent 0,#000 8%,#000 60%,transparent 97%);mask-composite:intersect;filter:contrast(1.04) saturate(1.02)}
 .cover + .avatar{display:none}
+.cover::after{content:'';position:absolute;inset:0;z-index:3}
+img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .cover ~ h1{position:relative;z-index:2;margin-top:-58px}
 .avatar{position:relative;width:clamp(170px,46vw,220px);aspect-ratio:1;margin:6px auto 26px;border-radius:50%;padding:4px;animation:rise .9s cubic-bezier(.2,.9,.3,1) both}
 .avatar::before{content:'';position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(from 0deg,var(--gold3),var(--gold2),#fff8dc,var(--gold),var(--gold3),var(--gold2),var(--gold3));animation:spin 9s linear infinite}
@@ -2712,6 +2714,7 @@ const drawQR = () => { const S = cv.width; cx.fillStyle = '#fff'; cx.fillRect(0,
 $('qrUrl').textContent = pageUrl;
 $('qrBtn').addEventListener('click', () => { drawQR(); $('modal').classList.add('on'); });
 $('qrClose').addEventListener('click', () => $('modal').classList.remove('on'));
+['contextmenu', 'dragstart'].forEach(ev => document.addEventListener(ev, e => { if (e.target.closest('img, .cover, .avatar, .corp')) e.preventDefault(); }));
 $('shBtn').addEventListener('click', async () => { const ar = LANG === 'ar'; const data = { title: document.title, text: ar ? 'كارت تامر صلاح – إيلاب' : 'Tamer Salah – ELAB', url: pageUrl }; if (navigator.share) { try { await navigator.share(data); } catch (e) {} return; } try { await navigator.clipboard.writeText(pageUrl); toast(ar ? 'تم نسخ الرابط' : 'Link copied'); } catch (e) { prompt('', pageUrl); } });
 $('modal').addEventListener('click', e => { if (e.target.id === 'modal') $('modal').classList.remove('on'); });
 render(DATA);
